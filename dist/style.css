@@ -1,0 +1,9 @@
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 建立 4 欄，每欄等寬 */
+    gap: 10px;                            /* 按鈕之間的間距 */
+}
+
+.equal { 
+    grid-column: span 2;                  /* 讓「=」號橫跨兩個欄位 */
+}

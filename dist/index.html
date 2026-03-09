@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="calculator-box">
+    <style>
+        /* 強制重置樣式，防止被網頁原本的設定干擾 */
+        .calculator-box {
+            all: initial; /* 隔絕外部干擾 */
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .main-body {
+            width: 300px;
+            background: #ffe4e6; /* 淺粉色背景 */
+            padding: 20px;
+            border-radius: 25px;
+            border: 5px solid #fecdd3;
+            box-shadow: 0 15px 30px rgba(225, 29, 72, 0.2);
+        }
+
+        .screen {
+            width: 100%;
+            height: 60px;
+            background: #db2777; /* 深粉色螢幕 */
+            color: white;
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: right;
+            font-size: 24px;
+            padding: 10px;
+            box-sizing: border-box;
+            box-shadow: inset 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-layout {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #ffffff;
+            color: #be185d;
+            box-shadow: 0 3px 0 #fda4af;
+            transition: 0.1s;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #fda4af;
+        }
+
+        /* 特殊按鈕顏色 */
+        .btn-op { background: #fbcfe8; }
+        .btn-clear { background: #fda4af; color: white; }
+        .btn-equal { 
+            background: #f43f5e; 
+            color: white; 
+            grid-column: span 2; 
+            box-shadow: 0 3px 0 #9f1239;
+        }
+    </style>
+
+    <div class="main-body">
+        <input type="text" class="screen" id="res" value="0" readonly>
+        
+        <div class="btn-layout">
+            <button class="btn btn-clear" onclick="clr()">C</button>
+            <button class="btn btn-op" onclick="ins('(')">(</button>
+            <button class="btn btn-op" onclick="ins(')')">)</button>
+            <button class="btn btn-op" onclick="ins('/')">÷</button>
+
+            <button class="btn" onclick="ins('7')">7</button>
+            <button class="btn" onclick="ins('8')">8</button>
+            <button class="btn" onclick="ins('9')">9</button>
+            <button class="btn btn-op" onclick="ins('*')">×</button>
+
+            <button class="btn" onclick="ins('4')">4</button>
+            <button class="btn" onclick="ins('5')">5</button>
+            <button class="btn" onclick="ins('6')">6</button>
+            <button class="btn btn-op" onclick="ins('-')">-</button>
+
+            <button class="btn" onclick="ins('1')">1</button>
+            <button class="btn" onclick="ins('2')">2</button>
+            <button class="btn" onclick="ins('3')">3</button>
+            <button class="btn btn-op" onclick="ins('+')">+</button>
+
+            <button class="btn" onclick="ins('0')">0</button>
+            <button class="btn" onclick="ins('.')">.</button>
+            <button class="btn btn-equal" onclick="calc()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const r = document.getElementById('res');
+
+        function ins(v) {
+            if (r.value === "0" || r.value === "Error") r.value = v;
+            else r.value += v;
+        }
+
+        function clr() {
+            r.value = "0";
+        }
+
+        function calc() {
+            try {
+                // 將顯示內容進行運算
+                let output = eval(r.value);
+                // 處理無限大或非數字
+                if (!isFinite(output)) {
+                    r.value = "Error";
+                } else {
+                    r.value = Number(output.toFixed(8));
+                }
+            } catch (e) {
+                r.value = "Error";
+            }
+        }
+    </script>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
